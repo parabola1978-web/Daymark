@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171a1d">
+<meta name="description" content="Your private place to organize today, property, projects, and information.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Daymark</title>
+<style>
+:root{--bg:#111416;--panel:#1b2023;--panel2:#22292d;--line:#30393e;--text:#f1f3ef;--muted:#9ca8a8;--gold:#d8b56d;--gold2:#a98949;--green:#91aa91;--red:#d88979;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:88px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{padding:22px 20px 15px;display:flex;align-items:center;justify-content:space-between;max-width:850px;margin:auto}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:38px;height:38px;border-radius:12px;background:var(--gold);color:#171a1d;display:grid;place-items:center;font-weight:900;font-size:20px}
+.brand h1{font-size:20px;letter-spacing:.3px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.top button,.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;padding:9px 12px}
+main{max-width:850px;margin:auto;padding:0 16px}
+.greeting{padding:12px 4px 18px}.eyebrow{color:var(--gold);text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.6px}.greeting h2{font-size:27px;line-height:1.15;margin:5px 0}.greeting p{margin:6px 0 0;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.sectionhead h3{font-size:16px;margin:0}.subtle{color:var(--muted);font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:10px}
+.empty{padding:24px 14px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--text);margin-bottom:4px}
+.item{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}.item:first-child{padding-top:0}
+.check{width:21px;height:21px;accent-color:var(--gold);margin-top:2px;flex:none}.itembody{min-width:0;flex:1}.itemtitle{font-weight:600;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:3px}.done .itemtitle{text-decoration:line-through;color:var(--muted)}
+.pill{font-size:10px;border-radius:99px;padding:4px 8px;background:#343b3b;color:#c7d0c7;white-space:nowrap}
+.rowactions{display:flex;gap:6px}.tiny{border:0;background:transparent;color:var(--muted);padding:3px 5px}
+.primary{background:var(--gold);color:#171a1d;border:0;border-radius:12px;padding:10px 14px;font-weight:750}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:rgba(23,26,29,.96);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabinner{width:min(850px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.tab{border:0;background:transparent;color:var(--muted);padding:7px 2px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.tab .ico{font-size:19px;line-height:1.1}.tab.active{color:var(--gold);background:#292a26}
+.toolbar{display:flex;gap:8px;align-items:center;margin:8px 0 14px}.search{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px;color:var(--text);outline:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;min-height:105px;text-align:left;color:var(--text)}.tile .emoji{font-size:23px}.tile b{display:block;margin-top:8px}.tile small{color:var(--muted)}
+.modalback{position:fixed;inset:0;background:#0009;z-index:10;display:none;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{width:min(600px,100%);background:#1c2225;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modalhead h3{margin:0}.close{border:0;background:var(--panel2);color:var(--text);border-radius:10px;padding:7px 11px}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;background:#111719;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);outline:none}.field textarea{min-height:90px;resize:vertical}.formactions{display:flex;gap:8px;margin-top:18px}.formactions button{flex:1}
+.note{color:var(--muted);font-size:12px;line-height:1.5}.detailtitle{font-size:20px;margin:0 0 5px}.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+@media(min-width:650px){body{padding-bottom:30px}.tabs{position:static;background:transparent;border:0;padding:8px 16px 22px}.tabinner{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:5px}.tab{font-size:12px;flex-direction:row;justify-content:center;padding:11px}.tab .ico{font-size:16px}.modalback{align-items:center}.modal{border-radius:22px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark">D</div><div><h1>Daymark</h1><small>Your life, in view.</small></div></div><button id="exportBtn" title="Export your data">↥ Export</button></header>
+<main id="app"></main>
+<nav class="tabs"><div class="tabinner" id="tabs">
+<button class="tab active" data-tab="today"><span class="ico">◷</span>Today</button>
+<button class="tab" data-tab="property"><span class="ico">⌂</span>Property</button>
+<button class="tab" data-tab="projects"><span class="ico">▤</span>Projects</button>
+<button class="tab" data-tab="vault"><span class="ico">▣</span>Vault</button>
+<button class="tab" data-tab="lists"><span class="ico">☷</span>Lists</button>
+</div></nav>
+<div class="modalback" id="modalback"><div class="modal"><div class="modalhead"><h3 id="modalTitle">Add item</h3><button class="close" id="closeModal">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const KEY='daymark-v1';
+const blank={tasks:[],property:[],projects:[],vault:[],lists:[]};
+let data=load(),tab='today',searchText='';
+function load(){try{return {...blank,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return structuredClone(blank)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateLabel(){return new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date())}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function countOpen(){return data.tasks.filter(x=>!x.done).length}
+function sectionHead(title,button=''){return `<div class="sectionhead"><h3>${title}</h3>${button}</div>`}
+function empty(title,desc){return `<div class="empty"><b>${title}</b>${desc}</div>`}
+function itemRow(x,kind){let done=x.done?'done':'';return `<div class="item ${done}">${kind==='tasks'?`<input class="check" type="checkbox" ${x.done?'checked':''} onchange="toggleTask('${x.id}')">`:`<span class="pill">${esc(x.type||kind)}</span>`}<div class="itembody" onclick="openDetail('${kind}','${x.id}')"><div class="itemtitle">${esc(x.title)}</div><div class="meta">${esc(x.meta||x.due||x.description||'')}</div></div><button class="tiny" onclick="removeItem('${kind}','${x.id}')" aria-label="Delete">✕</button></div>`}
+function render(){
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ const root=document.getElementById('app');
+ if(tab==='today'){
+ const upcoming=data.tasks.filter(x=>!x.done).sort((a,b)=>(a.due||'').localeCompare(b.due||''));
+ root.innerHTML=`<div class="greeting"><div class="eyebrow">${dateLabel()}</div><h2>Make today count.</h2><p>A clear view of what matters.</p></div>
+ <div class="quick"><div class="stat"><strong>${countOpen()}</strong><span>Open tasks</span></div><div class="stat"><strong>${data.projects.filter(x=>x.status!=='Complete').length}</strong><span>Active projects</span></div><div class="stat"><strong>${data.property.length}</strong><span>Property items</span></div></div>
+ ${sectionHead('Your priorities',`<button class="primary" onclick="openForm('tasks')">＋ Add task</button>`)}
+ <div class="card">${upcoming.length?upcoming.slice(0,8).map(x=>itemRow(x,'tasks')).join(''):empty('Nothing on the list.','Add a task when something needs your attention.')}</div>
+ ${sectionHead('Pick up where you left off')}
+ <div class="grid2"><button class="tile" onclick="switchTab('property')"><span class="emoji">⌂</span><b>Property</b><small>Equipment, home & acreage</small></button><button class="tile" onclick="switchTab('projects')"><span class="emoji">▤</span><b>Projects</b><small>Keep work moving</small></button></div>`;
+ } else {
+ const configs={property:{title:'Property',desc:'Keep track of the things you own and maintain.',type:'Asset / area',placeholder:'e.g. Ariens Apex mower',fields:[['type','Category','text','Equipment, Building, Lawn, Vehicle…'],['meta','Details','textarea','Model, location, size, service notes…']]},projects:{title:'Projects',desc:'A home for the things you are working on.',type:'Project',placeholder:'e.g. Fence line landscaping',fields:[['status','Status','select','Planning, In progress, Waiting, Complete'],['meta','Notes','textarea','Next steps, details, decisions…']]},vault:{title:'Vault',desc:'Save the details you will want to find later.',type:'Reference',placeholder:'e.g. HVAC filter size',fields:[['type','Kind','text','Manual, measurement, receipt, note…'],['meta','Information','textarea','Add the details, part number, URL or notes…']]},lists:{title:'Lists',desc:'Shopping, errands, supplies and quick checklists.',type:'List item',placeholder:'e.g. Pick up mower oil',fields:[['type','List','select','Shopping, Errands, Supplies, Other'],['meta','Details','text','Optional note…']]}}
+ const c=configs[tab],arr=data[tab],filtered=arr.filter(x=>(x.title+' '+(x.meta||'')+' '+(x.type||'')).toLowerCase().includes(searchText.toLowerCase()));
+ root.innerHTML=`<div class="greeting"><div class="eyebrow">DAYMARK / ${c.title.toUpperCase()}</div><h2>${c.title}</h2><p>${c.desc}</p></div><div class="toolbar"><input class="search" id="search" placeholder="Search ${c.title.toLowerCase()}…" value="${esc(searchText)}"><button class="primary" onclick="openForm('${tab}')">＋ Add</button></div>
+ <div class="card">${filtered.length?filtered.map(x=>itemRow(x,tab)).join(''):empty('Nothing here yet.','Add your first item to get started.')}</div>
+ <p class="note">Your information is saved on this device. Use Export to make a backup you can keep.</p>`;
+ const s=document.getElementById('search');s.addEventListener('input',e=>{searchText=e.target.value;const pos=s.selectionStart;render();const ns=document.getElementById('search');ns.focus();ns.setSelectionRange(pos,pos)});
+ }
+}
+function switchTab(t){tab=t;searchText='';render()}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)switchTab(b.dataset.tab)});
+function openForm(kind){
+ const isTask=kind==='tasks',configs={property:['Property item','Category','Details'],projects:['Project','Status','Notes'],vault:['Reference','Kind','Information'],lists:['List item','List','Details']};
+ let cfg=isTask?['Task','Due date','Notes']:configs[kind],title=cfg[0];
+ document.getElementById('modalTitle').textContent='Add '+title.toLowerCase();
+ let second=isTask?`<div class="field"><label>Due date (optional)</label><input id="fDue" type="date"></div>`:
+ `<div class="field"><label>${cfg[1]}</label>${kind==='projects'?`<select id="fType"><option>Planning</option><option>In progress</option><option>Waiting</option><option>Complete</option></select>`:kind==='lists'?`<select id="fType"><option>Shopping</option><option>Errands</option><option>Supplies</option><option>Other</option></select>`:`<input id="fType" placeholder="${kind==='property'?'Equipment, Building, Lawn, Vehicle…':'Manual, measurement, receipt…'}">`}</div>`;
+ let detailLabel=isTask?'Notes':cfg[2],detailPlaceholder=isTask?'Optional details…':kind==='property'?'Model, location, dimensions, service details…':kind==='projects'?'Next steps, decisions, notes…':kind==='vault'?'Part numbers, measurements, links, useful details…':'Optional note…';
+ document.getElementById('modalBody').innerHTML=`<form id="entryForm"><div class="field"><label>Name</label><input id="fTitle" required maxlength="120" placeholder="${isTask?'What needs doing?':kind==='property'?'e.g. HVAC system':kind==='projects'?'e.g. Backyard improvements':kind==='vault'?'e.g. HVAC filter size':'e.g. Dog food'}"></div>${second}<div class="field"><label>${detailLabel}</label><textarea id="fMeta" placeholder="${detailPlaceholder}"></textarea></div><div class="formactions"><button type="button" class="secondary" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save</button></div></form>`;
+ document.getElementById('modalback').classList.add('show');
+ document.getElementById('fTitle').focus();
+ document.getElementById('entryForm').onsubmit=e=>{e.preventDefault();let x={id:id(),title:document.getElementById('fTitle').value.trim(),meta:document.getElementById('fMeta').value.trim(),created:new Date().toISOString()};if(!x.title)return;
+ if(isTask){x.due=document.getElementById('fDue').value;x.done=false}else{x.type=document.getElementById('fType').value;if(kind==='projects')x.status=x.type}
+ data[kind].unshift(x);closeModal();save()};
+}
+function closeModal(){document.getElementById('modalback').classList.remove('show')}
+document.getElementById('closeModal').onclick=closeModal;
+document.getElementById('modalback').addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
+function toggleTask(i){let x=data.tasks.find(x=>x.id===i);if(x){x.done=!x.done;save()}}
+function removeItem(k,i){if(confirm('Delete this item?')){data[k]=data[k].filter(x=>x.id!==i);save()}}
+function openDetail(k,i){let x=data[k].find(x=>x.id===i);if(!x)return;document.getElementById('modalTitle').textContent='Details';document.getElementById('modalBody').innerHTML=`<h2 class="detailtitle">${esc(x.title)}</h2><div class="tagrow"><span class="pill">${esc(x.type||k)}</span>${x.due?`<span class="pill">Due ${esc(x.due)}</span>`:''}${x.status?`<span class="pill">${esc(x.status)}</span>`:''}</div><p>${esc(x.meta||'No additional details.')}</p><p class="note">Added ${new Date(x.created).toLocaleDateString()}</p><div class="formactions"><button class="secondary" onclick="closeModal()">Close</button><button class="primary" onclick="editItem('${k}','${i}')">Edit</button></div>`;document.getElementById('modalback').classList.add('show')}
+function editItem(k,i){let x=data[k].find(x=>x.id===i);if(!x)return;closeModal();openForm(k);document.getElementById('modalTitle').textContent='Edit item';document.getElementById('fTitle').value=x.title;document.getElementById('fMeta').value=x.meta||'';if(document.getElementById('fType'))document.getElementById('fType').value=x.type||x.status||'';if(document.getElementById('fDue'))document.getElementById('fDue').value=x.due||'';let form=document.getElementById('entryForm');form.onsubmit=e=>{e.preventDefault();x.title=document.getElementById('fTitle').value.trim();x.meta=document.getElementById('fMeta').value.trim();if(k==='tasks')x.due=document.getElementById('fDue').value;else{x.type=document.getElementById('fType').value;if(k==='projects')x.status=x.type}closeModal();save()}}
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daymark-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
